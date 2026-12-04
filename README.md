@@ -65,3 +65,6 @@ dotnet build -t:Run -f net10.0-android -c Debug
 * The MAUI app reads the same cloud API and supports search, favourites and
   event details with their sessions.
 * Captured screens are in `screenshots/`.
+
+
+the link to the video is here : https://drive.google.com/file/d/1gLR3uhDe2zZTXatbIAS5ReaqhbCCd3-H/view?usp=sharing
