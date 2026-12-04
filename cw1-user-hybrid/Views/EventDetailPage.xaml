@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EventUserApp.Views.EventDetailPage"
+             Title="Event details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="{Binding Name}" FontSize="22" FontAttributes="Bold" />
+            <Label Text="{Binding Summary}" FontSize="13" TextColor="Gray" />
+
+            <Label Text="{Binding Organiser}" FontAttributes="Italic" />
+
+            <Label Text="{Binding Description}" />
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Label Grid.Column="0" Text="Date" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="{Binding DisplayDate}" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Location" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Location}" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Type" FontAttributes="Bold" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Type}" />
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Email" FontAttributes="Bold" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Email}" />
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Phone" FontAttributes="Bold" />
+                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Phone}" />
+            </Grid>
+
+            <Label Text="Sessions" FontSize="18" FontAttributes="Bold" Margin="0,12,0,0" />
+
+            <CollectionView ItemsSource="{Binding Event.Sessions}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="No sessions scheduled" TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding Time}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding Speaker}" FontSize="12" />
+                                <Label Text="{Binding Room}" FontSize="12" />
+                                <Label Text="{Binding Type}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,18 @@
+# Build output
+**/build/
+**/bin/
+**/obj/
+**/.gradle/
+*.iml
+
+# Local configuration and secrets
+local.properties
+.env
+*.jks
+*.keystore
+
+# Archives
+*.zip
+
+# OS / editor
+.DS_Store

@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EventUserApp.MainPage"
+             Title="Events">
+
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+
+        <Entry x:Name="SearchEntry"
+               Grid.Row="0"
+               Placeholder="Search by name, date or organiser"
+               TextChanged="OnSearchTextChanged" />
+
+        <Label x:Name="StatusLabel"
+               Grid.Row="1"
+               FontSize="12"
+               TextColor="Gray"
+               Margin="0,4" />
+
+        <RefreshView x:Name="RefreshView"
+                     Grid.Row="2"
+                     Refreshing="OnRefreshing">
+            <CollectionView x:Name="EventsView"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label x:Name="EmptyLabel"
+                           Text="No events yet"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Margin="0,40" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12"
+                                Margin="0,4"
+                                StrokeThickness="0"
+                                BackgroundColor="{AppThemeBinding Light=#F4F6F8, Dark=#2B2F36}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEventTapped" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="16"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Summary}"
+                                           FontSize="12"
+                                           TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding FavoriteGlyph}"
+                                       FontSize="22"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnFavoriteTapped" CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Label x:Name="ErrorLabel"
+               Grid.Row="3"
+               TextColor="Red"
+               FontSize="12"
+               IsVisible="False"
+               Margin="0,8" />
+    </Grid>
+</ContentPage>

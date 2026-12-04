@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMI Calculator</string>
+    <string name="title_input">Enter details</string>
+    <string name="label_weight">Weight</string>
+    <string name="hint_weight">e.g. 70 (kg) or 154 (lb)</string>
+    <string name="label_height">Height</string>
+    <string name="hint_height">e.g. 175 (cm) or 69 (in)</string>
+    <string name="btn_calculate">Calculate BMI</string>
+    <string name="result_title">BMI result</string>
+    <string name="result_value">BMI: %.2f</string>
+    <string name="result_category">Category: %s</string>
+    <string name="error_empty">Please enter %s.</string>
+    <string name="error_invalid">%s must be a number.</string>
+    <string name="error_range">%s is out of the valid range.</string>
+    <string name="unit_metric">Metric (kg/cm)</string>
+    <string name="unit_imperial">Imperial (lb/in)</string>
+    <string name="unit_kg_m">Metric (kg/m)</string>
+    <string name="hint_metric_weight">e.g. 70 (kg)</string>
+    <string name="hint_metric_height">e.g. 175 (cm)</string>
+    <string name="hint_imperial_weight">e.g. 154 (lb)</string>
+    <string name="hint_imperial_height">e.g. 69 (in)</string>
+    <string name="hint_kg_m_weight">e.g. 70 (kg)</string>
+    <string name="hint_kg_m_height">e.g. 1.75 (m)</string>
+</resources>
